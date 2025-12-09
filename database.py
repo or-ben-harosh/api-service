@@ -27,7 +27,7 @@ class Database:
             user.created_at = datetime.utcnow()
 
             self._users[user.id] = user
-            self._users_by_email[user.email] = user.id
+            self._users_by_email[user.email.lower()] = user.id
 
             return user.id
 
@@ -37,7 +37,7 @@ class Database:
 
     def get_user_by_email(self, email: str) -> Optional[User]:
         """Get user by email."""
-        user_id = self._users_by_email.get(email)
+        user_id = self._users_by_email.get(email.lower())
         if user_id:
             return self._users.get(user_id)
         return None
@@ -60,7 +60,7 @@ class Database:
             if user_id in self._users:
                 user = self._users[user_id]
                 del self._users[user_id]
-                del self._users_by_email[user.email]
+                del self._users_by_email[user.email.lower()]
                 return True
             return False
 

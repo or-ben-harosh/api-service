@@ -38,7 +38,18 @@ def validate_email(email: str) -> bool:
     Returns:
         True if email is valid
     """
-    return "@" in email and "." in email.split("@")[1]
+    if not email or "@" not in email:
+        return False
+
+    parts = email.split("@")
+    if len(parts) != 2:
+        return False
+
+    local, domain = parts
+    if not local or not domain:
+        return False
+
+    return "." in domain
 
 
 def create_session_token(user_id: int) -> str:
